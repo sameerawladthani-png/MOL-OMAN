@@ -10,11 +10,7 @@
   "enabledPlugins": {
     "content-engine-v5@majed-plugins": true,
     "majed-video@majed-plugins": true,
-    "majed-davinci@majed-plugins": true,
     "majed-live-stage@majed-plugins": true,
-    "majed-xray-mirror@majed-plugins": true,
-    "majed-script@majed-plugins": true,
-    "majed-trips@majed-plugins": true,
-    "prayer-widgets@majed-plugins": true
+    "majed-script@majed-plugins": true
   }
 }
