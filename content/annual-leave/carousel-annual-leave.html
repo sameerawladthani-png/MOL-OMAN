@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كاروسيل: الإجازة السنوية للعامل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/h264-mp4-encoder/embuild/dist/h264-mp4-encoder.web.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#060d18;color:#F4ECDD;font-family:'Tajawal',sans-serif;direction:rtl;text-align:right;min-height:100%}
+.wrap{max-width:560px;margin:0 auto;padding:16px 12px 140px}
+h1{font-size:18px;font-weight:700;margin-bottom:12px;color:#F2D38A}
+.stage{position:relative;width:100%;aspect-ratio:1080/1440;overflow:hidden;border-radius:14px;background:#0B1626;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.slides-inner{position:absolute;top:0;left:0;width:1080px;height:1440px;transform-origin:top left}
+.slide{position:absolute;top:0;left:0;width:1080px;height:1440px;display:none}
+.slide.on{display:block}
+.slide canvas{width:1080px;height:1440px;display:block}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px}
+.nav button,.ui button{background:#16294A;color:#F4ECDD;border:1px solid #D9B45E;border-radius:10px;padding:10px 14px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.nav button:hover,.ui button:hover{background:#D9B45E;color:#0B1626}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dot{width:9px;height:9px;border-radius:50%;background:#33415c}
+.dot.on{background:#D9B45E}
+.counter{direction:ltr;font-size:14px;color:#c9bfa9;text-align:center;margin-top:8px}
+.ui{position:fixed;bottom:0;left:0;right:0;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:rgba(0,0,0,.88);backdrop-filter:blur(12px);z-index:99;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#tm{font-size:13px;color:#c9bfa9;align-self:center;direction:rtl}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>الإجازة السنوية للعامل، قانون العمل العُماني 53/2023</h1>
+  <div class="stage" id="stage"><div class="slides-inner" id="inner"></div></div>
+  <div class="nav">
+    <button id="nextBtn">التالي ←</button>
+    <div class="dots" id="dots"></div>
+    <button id="prevBtn">→ السابق</button>
+  </div>
+  <div class="counter" id="counter"></div>
+</div>
+<div class="ui">
+  <button id="saveOne">حفظ هذا السلايد PNG</button>
+  <button id="saveAll">تصدير كل السلايدات PNG</button>
+  <button id="saveVid">تصدير فيديو الكفر MP4</button>
+  <span id="tm"></span>
+</div>
+
+<!-- كل النصوص العربية هنا، والسكربت يقرأها بـ textContent -->
+<div id="txt" class="hidden">
+  <i id="c_kick">قانون العمل العُماني</i>
+  <i id="c_title">إجازتك السنوية</i>
+  <i id="c_hero">30 يوماً</i>
+  <i id="c_sub">بأجرك الشامل كاملاً</i>
+  <i id="c_cta">اسحب واعرف حقوقك</i>
+  <i id="c_day">يوماً</i>
+  <i id="u_wait">جارٍ تصدير الفيديو...</i>
+  <i id="u_done">تم تجهيز الفيديو</i>
+  <i id="u_err">تعذّر تصدير الفيديو على هذا الجهاز، جرّب متصفح كمبيوتر</i>
+</div>
+
+<div id="data" class="hidden">
+  <div class="s" data-icon="wallet" data-accent="gold">
+    <i class="tag">الأجر</i><i class="hero">أجر شامل</i><i class="title">إجازتك مدفوعة بالكامل</i>
+    <i class="body">تحصل على 30 يوماً كل سنة، ويُدفع لك عنها الأجر الشامل: الأساسي مع جميع البدلات، لا الأساسي وحده.</i>
+    <i class="art">المادتان 1 و 78</i><i class="foot">اسحب للتالي</i>
+  </div>
+  <div class="s" data-icon="hourglass" data-accent="gold">
+    <i class="tag">الاستحقاق</i><i class="hero">6 أشهر</i><i class="title">متى تستحق إجازتك؟</i>
+    <i class="body">يبدأ حقك في الإجازة السنوية بعد إكمال 6 أشهر في الخدمة.</i>
+    <i class="art">المادة 78</i><i class="foot">احفظها لوقت الحاجة</i>
+  </div>
+  <div class="s" data-icon="carry" data-accent="gold">
+    <i class="tag">الترحيل</i><i class="hero">حتى 30 يوماً</i><i class="title">رصيدك لا يضيع</i>
+    <i class="body">ما لم تستخدمه من إجازتك يُرحَّل إلى السنة التالية بحد أقصى 30 يوماً.</i>
+    <i class="art">المادة 78</i><i class="foot">اسحب للتالي</i>
+  </div>
+  <div class="s" data-icon="pause" data-accent="gold">
+    <i class="tag">التأجيل</i><i class="hero">التأجيل له حد</i><i class="title">لا تؤجَّل إلى ما لا نهاية</i>
+    <i class="body">يجوز تأجيل الإجازة مدة لا تزيد على 6 أشهر، ويحصل العامل على إجازته مرة كل سنتين على الأقل.</i>
+    <i class="art">المادة 81</i><i class="foot">شاركها مع زميلك</i>
+  </div>
+  <div class="s" data-icon="plane" data-accent="gold">
+    <i class="tag">غير العُماني</i><i class="hero">تذكرة سفر</i><i class="title">حق للعامل غير العُماني</i>
+    <i class="body">من حقوق الإجازة السنوية للعامل غير العُماني تذكرة سفر، ويُرجع إلى نص المادة لمعرفة تفاصيلها.</i>
+    <i class="art">المادة 78</i><i class="foot">اسحب للتالي</i>
+  </div>
+  <div class="s" data-icon="coins" data-accent="gold">
+    <i class="tag">نهاية الخدمة</i><i class="hero">بدل نقدي</i><i class="title">رصيدك يُصرف لك</i>
+    <i class="body">إذا انتهت خدمتك ولك رصيد إجازة، يُصرف لك بدله بالأجر الشامل.</i>
+    <i class="art">المادة 81</i><i class="foot">احفظها لوقت الحاجة</i>
+  </div>
+  <div class="s" data-icon="scale" data-accent="red">
+    <i class="tag">العقوبة</i><i class="hero">100 إلى 300 ر.ع</i><i class="title">غرامة المخالفة</i>
+    <i class="body">مخالفة أحكام الإجازات يعاقب عليها القانون بغرامة من 100 إلى 300 ريال عُماني.</i>
+    <i class="art">المادة 148</i><i class="foot">اسحب للتالي</i>
+  </div>
+  <div class="s" data-icon="share" data-accent="gold">
+    <i class="tag">شاركها</i><i class="hero">أرسلها له</i><i class="title">تذكرت أحداً لم يأخذ إجازته؟</i>
+    <i class="body">شاركه المنشور ليعرف حقه، وقل لنا في التعليقات: كم يوماً بقي في رصيدك؟</i>
+    <i class="art"></i><i class="foot">علّق برصيدك</i>
+  </div>
+  <div class="s" data-icon="shield" data-accent="gold">
+    <i class="tag">اعرف حقك</i><i class="hero">احفظ المنشور</i><i class="title">وارجع إليه عند الحاجة</i>
+    <i class="body">للاستفسار أو تقديم شكوى: الموقع الإلكتروني لوزارة العمل، أو دوائر العمل في المحافظات.</i>
+    <i class="art"></i><i class="foot">للتوعية فقط، والمرجع النص الرسمي</i>
+  </div>
+</div>
+
+<script>
+var CW=1080, CH=1440;
+var NAVY='#0B1626', NAVY2='#16294A', GOLD='#D9B45E', GOLD2='#F2D38A', IVORY='#F4ECDD', RED='#C2513F', MUTE='rgba(244,236,221,0.78)';
+var FONT='Tajawal';
+var MARK='SAMEER';
+
+function gx(id){ return document.getElementById(id).textContent.trim(); }
+function f(w,s){ return w+' '+s+'px '+FONT+', sans-serif'; }
+
+/* ---------- timing helpers ---------- */
+function prog(t,a,b){ if(t<=a)return 0; if(t>=b)return 1; return (t-a)/(b-a); }
+function ease(x){ return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; }
+function eo(x){ return 1-Math.pow(1-x,3); }
+function lerp(a,b,k){ return a+(b-a)*k; }
+
+/* ---------- shared drawing ---------- */
+function bg(ctx){
+  var g=ctx.createLinearGradient(0,0,0,CH);
+  g.addColorStop(0,NAVY2); g.addColorStop(1,NAVY);
+  ctx.fillStyle=g; ctx.fillRect(0,0,CW,CH);
+  /* soft gold glow */
+  var r=ctx.createRadialGradient(CW*0.85,CH*0.12,10,CW*0.85,CH*0.12,700);
+  r.addColorStop(0,'rgba(217,180,94,0.16)'); r.addColorStop(1,'rgba(217,180,94,0)');
+  ctx.fillStyle=r; ctx.fillRect(0,0,CW,CH);
+  /* thin frame */
+  ctx.strokeStyle='rgba(217,180,94,0.35)'; ctx.lineWidth=10;
+  ctx.strokeRect(36,36,CW-72,CH-72);
+}
+function rr(ctx,x,y,w,h,r){
+  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+}
+function wrap(ctx,text,maxW){
+  var words=text.split(' '), lines=[], cur='';
+  for(var i=0;i<words.length;i++){
+    var test=cur?cur+' '+words[i]:words[i];
+    if(ctx.measureText(test).width>maxW && cur){ lines.push(cur); cur=words[i]; }
+    else cur=test;
+  }
+  if(cur) lines.push(cur);
+  return lines;
+}
+function fitFont(ctx,text,weight,start,min,maxW){
+  var s=start; ctx.font=f(weight,s);
+  while(s>min && ctx.measureText(text).width>maxW){ s-=4; ctx.font=f(weight,s); }
+  return s;
+}
+function mark(ctx,x,y,size,align){
+  ctx.save(); ctx.direction='ltr'; ctx.textAlign=align||'left';
+  ctx.font=f(800,size); ctx.fillStyle=GOLD;
+  if('letterSpacing' in ctx) ctx.letterSpacing=Math.round(size*0.22)+'px';
+  ctx.fillText(MARK,x,y);
+  ctx.restore();
+}
+function footer(ctx,num,total,foot){
+  ctx.strokeStyle='rgba(217,180,94,0.35)'; ctx.lineWidth=10;
+  ctx.beginPath(); ctx.moveTo(90,1290); ctx.lineTo(CW-90,1290); ctx.stroke();
+  mark(ctx,90,1372,40,'left');
+  ctx.save(); ctx.direction='rtl'; ctx.textAlign='right'; ctx.fillStyle=MUTE;
+  var s=fitFont(ctx,foot,500,40,40,620); ctx.font=f(500,s);
+  ctx.fillText(foot,CW-90,1372); ctx.restore();
+}
+function header(ctx,num,total,tag,accent){
+  /* counter: total/current, english digits, ltr */
+  ctx.save(); ctx.direction='ltr'; ctx.textAlign='left'; ctx.font=f(700,40); ctx.fillStyle=MUTE;
+  ctx.fillText(total+'/'+num,90,150); ctx.restore();
+  /* tag pill */
+  ctx.save(); ctx.direction='rtl'; ctx.font=f(700,40);
+  var w=ctx.measureText(tag).width+64;
+  rr(ctx,CW-90-w,98,w,74,37); ctx.fillStyle=accent; ctx.fill();
+  ctx.fillStyle=NAVY; ctx.textAlign='right'; ctx.fillText(tag,CW-90-32,150); ctx.restore();
+}
+
+/* ---------- vector icons (stroke, theme colour) ---------- */
+function icon(ctx,name,cx,cy,s,col){
+  ctx.save(); ctx.translate(cx,cy); ctx.strokeStyle=col; ctx.fillStyle=col;
+  ctx.lineWidth=s*0.075; ctx.lineCap='round'; ctx.lineJoin='round';
+  var h=s/2;
+  if(name==='wallet'){
+    rr(ctx,-h,-h*0.6,s,s*0.8,s*0.1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-h*0.8,-h*0.6); ctx.lineTo(h*0.4,-h*1.0); ctx.lineTo(h*0.6,-h*0.6); ctx.stroke();
+    rr(ctx,h*0.25,-h*0.15,h*0.75,h*0.5,h*0.12); ctx.stroke();
+    ctx.beginPath(); ctx.arc(h*0.55,h*0.1,s*0.05,0,6.2832); ctx.fill();
+  } else if(name==='hourglass'){
+    ctx.beginPath(); ctx.moveTo(-h*0.7,-h); ctx.lineTo(h*0.7,-h); ctx.moveTo(-h*0.7,h); ctx.lineTo(h*0.7,h); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-h*0.55,-h); ctx.quadraticCurveTo(-h*0.55,-h*0.2,0,0); ctx.quadraticCurveTo(h*0.55,-h*0.2,h*0.55,-h);
+    ctx.moveTo(-h*0.55,h); ctx.quadraticCurveTo(-h*0.55,h*0.2,0,0); ctx.quadraticCurveTo(h*0.55,h*0.2,h*0.55,h); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-h*0.38,h*0.82); ctx.quadraticCurveTo(0,h*0.35,h*0.38,h*0.82); ctx.closePath(); ctx.fill();
+  } else if(name==='carry'){
+    rr(ctx,-h,-h*0.75,s*0.62,s*0.75,s*0.06); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-h,-h*0.4); ctx.lineTo(-h+s*0.62,-h*0.4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-h*0.2,h*0.55); ctx.bezierCurveTo(h*0.2,h*0.95,h*0.8,h*0.6,h*0.85,-h*0.1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(h*0.85,-h*0.1); ctx.lineTo(h*0.6,h*0.1); ctx.moveTo(h*0.85,-h*0.1); ctx.lineTo(h*1.02,h*0.18); ctx.stroke();
+  } else if(name==='pause'){
+    ctx.beginPath(); ctx.arc(0,0,h*0.95,0,6.2832); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,-h*0.55); ctx.lineTo(0,0); ctx.lineTo(h*0.4,h*0.25); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-h*0.95,-h*1.05); ctx.lineTo(h*0.95,h*1.05); ctx.lineWidth=s*0.06; ctx.stroke();
+  } else if(name==='plane'){
+    ctx.rotate(-0.6);
+    ctx.beginPath();
+    ctx.moveTo(h*1.0,0); ctx.lineTo(-h*0.9,-h*0.12); ctx.lineTo(-h*0.9,h*0.12); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(h*0.15,-h*0.06); ctx.lineTo(-h*0.35,-h*0.75); ctx.moveTo(h*0.15,h*0.06); ctx.lineTo(-h*0.35,h*0.75);
+    ctx.moveTo(-h*0.7,-h*0.1); ctx.lineTo(-h*0.95,-h*0.4); ctx.moveTo(-h*0.7,h*0.1); ctx.lineTo(-h*0.95,h*0.4); ctx.stroke();
+  } else if(name==='coins'){
+    for(var i=0;i<3;i++){
+      var y=h*0.55-i*h*0.38;
+      ctx.beginPath(); ctx.ellipse(-h*0.25,y,h*0.6,h*0.2,0,0,6.2832); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(h*0.55,-h*0.35,h*0.45,0,6.2832); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(h*0.55,-h*0.6); ctx.lineTo(h*0.55,-h*0.1); ctx.stroke();
+  } else if(name==='scale'){
+    ctx.beginPath(); ctx.moveTo(0,-h); ctx.lineTo(0,h*0.85); ctx.moveTo(-h*0.5,h*0.85); ctx.lineTo(h*0.5,h*0.85);
+    ctx.moveTo(-h*0.9,-h*0.6); ctx.lineTo(h*0.9,-h*0.6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-h*0.9,-h*0.6); ctx.lineTo(-h*1.15,h*0.1); ctx.lineTo(-h*0.65,h*0.1); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(h*0.9,-h*0.6); ctx.lineTo(h*0.65,h*0.1); ctx.lineTo(h*1.15,h*0.1); ctx.closePath(); ctx.stroke();
+  } else if(name==='share'){
+    ctx.beginPath(); ctx.moveTo(h*0.95,-h*0.9); ctx.lineTo(-h*0.95,-h*0.05); ctx.lineTo(-h*0.1,h*0.15); ctx.lineTo(h*0.1,h*0.95); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-h*0.1,h*0.15); ctx.lineTo(h*0.95,-h*0.9); ctx.stroke();
+  } else if(name==='shield'){
+    ctx.beginPath(); ctx.moveTo(0,-h); ctx.lineTo(h*0.85,-h*0.65); ctx.quadraticCurveTo(h*0.85,h*0.6,0,h);
+    ctx.quadraticCurveTo(-h*0.85,h*0.6,-h*0.85,-h*0.65); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-h*0.35,0); ctx.lineTo(-h*0.05,h*0.3); ctx.lineTo(h*0.4,-h*0.25); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* ---------- static slide ---------- */
+function drawSlide(ctx,d,num,total){
+  var accent=d.accent==='red'?RED:GOLD;
+  var heroCol=d.accent==='red'?'#E07A66':GOLD2;
+  bg(ctx);
+  header(ctx,num,total,d.tag,accent);
+  /* icon in a ring */
+  ctx.save(); ctx.strokeStyle='rgba(217,180,94,0.30)'; ctx.lineWidth=10;
+  ctx.beginPath(); ctx.arc(CW-90-110,370,110,0,6.2832); ctx.stroke(); ctx.restore();
+  icon(ctx,d.icon,CW-90-110,370,120,accent);
+  ctx.save(); ctx.direction='rtl'; ctx.textAlign='right';
+  var x=CW-90, maxW=CW-180;
+  /* hero */
+  var hs=fitFont(ctx,d.hero,900,170,110,maxW);
+  ctx.font=f(900,hs); ctx.fillStyle=heroCol; ctx.fillText(d.hero,x,640);
+  /* title */
+  ctx.font=f(800,72); ctx.fillStyle=IVORY;
+  var tl=wrap(ctx,d.title,maxW), y=760;
+  for(var i=0;i<tl.length;i++){ ctx.fillText(tl[i],x,y); y+=92; }
+  /* body */
+  ctx.font=f(500,50); ctx.fillStyle=MUTE;
+  var bl=wrap(ctx,d.body,maxW); y+=24;
+  for(var j=0;j<bl.length;j++){ ctx.fillText(bl[j],x,y); y+=78; }
+  /* article pill */
+  if(d.art){
+    ctx.font=f(700,44);
+    var w=ctx.measureText(d.art).width+64, py=Math.max(y+10,1150);
+    if(py>1200) py=1200;
+    rr(ctx,x-w,py-56,w,80,40); ctx.strokeStyle=accent; ctx.lineWidth=10; ctx.stroke();
+    ctx.fillStyle=accent; ctx.fillText(d.art,x-32,py);
+  }
+  ctx.restore();
+  footer(ctx,num,total,d.foot);
+}
+
+/* ---------- animated cover ---------- */
+var FPS=30, INTRO=1, ANIM_END=2300, SCENE_END=4300, HOLD=5000;
+var TOTAL=INTRO+SCENE_END+HOLD, POSTER_T=SCENE_END+1000;
+var C={};
+function coverAnim(ctx,t){
+  bg(ctx);
+  /* scene: a 30-day calendar lights up day by day */
+  if(t<ANIM_END){
+    var cols=6, cw=128, gap=18, gw=cols*cw+(cols-1)*gap, gx0=(CW-gw)/2, gy0=470;
+    var lit=0;
+    for(var i=0;i<30;i++){
+      var r=Math.floor(i/cols), c=i%cols;
+      var x=gx0+gw-cw-c*(cw+gap); /* RTL: day 1 at the right */
+      var y=gy0+r*(cw+gap);
+      var on=eo(prog(t,150+i*48,330+i*48)); if(on>0.5) lit++;
+      rr(ctx,x,y,cw,cw,22);
+      ctx.fillStyle=on>0?'rgba(217,180,94,'+(0.12+0.88*on)+')':'rgba(244,236,221,0.06)'; ctx.fill();
+      ctx.strokeStyle='rgba(217,180,94,0.45)'; ctx.lineWidth=4; ctx.stroke();
+      ctx.save(); ctx.direction='ltr'; ctx.textAlign='center'; ctx.font=f(800,48);
+      ctx.fillStyle=on>0.5?NAVY:'rgba(244,236,221,0.55)'; ctx.fillText(String(i+1),x+cw/2,y+cw/2+17); ctx.restore();
+    }
+    /* calendar header bar + rings */
+    rr(ctx,gx0,gy0-120,gw,84,26); ctx.fillStyle=GOLD; ctx.fill();
+    ctx.fillStyle=NAVY; ctx.beginPath(); ctx.arc(gx0+150,gy0-78,14,0,6.2832); ctx.arc(gx0+gw-150,gy0-78,14,0,6.2832); ctx.fill();
+    /* running counter */
+    ctx.save(); ctx.direction='rtl'; ctx.textAlign='center'; ctx.font=f(900,150); ctx.fillStyle=GOLD2;
+    ctx.fillText(lit+' '+C.day,CW/2,260); ctx.restore();
+    var fo=ease(prog(t,ANIM_END-500,ANIM_END));
+    if(fo>0){ ctx.globalAlpha=fo; bg(ctx); ctx.globalAlpha=1; }
+  }
+  /* composite title, layer by layer */
+  if(t>=ANIM_END-1){
+    ctx.save(); ctx.direction='rtl'; ctx.textAlign='center';
+    var a1=eo(prog(t,ANIM_END,ANIM_END+450));
+    ctx.globalAlpha=a1; ctx.font=f(900,fitFont(ctx,C.title,900,150,110,940)); ctx.fillStyle=IVORY;
+    ctx.fillText(C.title,CW/2,lerp(330,290,a1));
+    var a2=eo(prog(t,ANIM_END+250,ANIM_END+800));
+    ctx.globalAlpha=a2; ctx.font=f(900,fitFont(ctx,C.hero,900,270,150,940)); ctx.fillStyle=GOLD2;
+    var sc=lerp(0.85,1,a2); ctx.save(); ctx.translate(CW/2,690); ctx.scale(sc,sc); ctx.fillText(C.hero,0,0); ctx.restore();
+    /* underline */
+    ctx.globalAlpha=a2; ctx.strokeStyle=GOLD; ctx.lineWidth=12; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(CW/2+lerp(0,300,a2),790); ctx.lineTo(CW/2-lerp(0,300,a2),790); ctx.stroke();
+    var a3=eo(prog(t,ANIM_END+550,ANIM_END+1050));
+    ctx.globalAlpha=a3; ctx.font=f(700,fitFont(ctx,C.sub,700,90,90,940)); ctx.fillStyle=IVORY;
+    ctx.fillText(C.sub,CW/2,lerp(940,910,a3));
+    var a4=eo(prog(t,ANIM_END+850,ANIM_END+1350));
+    ctx.globalAlpha=a4; ctx.font=f(800,90); ctx.fillStyle=GOLD;
+    ctx.font=f(800,fitFont(ctx,C.cta,800,90,90,900)); ctx.fillText(C.cta,CW/2,1090);
+    /* hand-drawn arrow under the CTA, pointing left (swipe) */
+    var ax=CW/2-80, ay=1150;
+    ctx.strokeStyle=GOLD; ctx.lineWidth=10;
+    ctx.beginPath(); ctx.moveTo(ax+150,ay-14); ctx.bezierCurveTo(ax+100,ay-28,ax+55,ay+8,ax+10,ay); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ax+10,ay); ctx.lineTo(ax+30,ay-18); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ax+10,ay); ctx.lineTo(ax+32,ay+16); ctx.stroke();
+    ctx.restore();
+    /* identity mark crowns the end */
+    var p=prog(t,ANIM_END+1000,ANIM_END+1800);
+    if(p>0){
+      ctx.save(); ctx.globalAlpha=Math.min(1,p*1.6);
+      var s=lerp(0.7,1,eo(p)); ctx.translate(CW/2,1300); ctx.scale(s,s);
+      mark(ctx,0,0,90,'center'); ctx.restore();
+    }
+  }
+}
+function coverRender(ctx,t){ if(t<INTRO) coverAnim(ctx,POSTER_T); else coverAnim(ctx,t-INTRO); }
+
+/* ---------- build carousel ---------- */
+var slides=[], cur=0, raf=0, t0=0, rec=false, DATA=[];
+function readData(){
+  var nodes=document.querySelectorAll('#data .s');
+  for(var i=0;i<nodes.length;i++){
+    var n=nodes[i];
+    DATA.push({icon:n.getAttribute('data-icon'),accent:n.getAttribute('data-accent'),
+      tag:n.querySelector('.tag').textContent.trim(),hero:n.querySelector('.hero').textContent.trim(),
+      title:n.querySelector('.title').textContent.trim(),body:n.querySelector('.body').textContent.trim(),
+      art:n.querySelector('.art').textContent.trim(),foot:n.querySelector('.foot').textContent.trim()});
+  }
+  C={kick:gx('c_kick'),title:gx('c_title'),hero:gx('c_hero'),sub:gx('c_sub'),cta:gx('c_cta'),day:gx('c_day')};
+}
+function build(){
+  var inner=document.getElementById('inner'), dots=document.getElementById('dots');
+  var total=DATA.length+1;
+  for(var i=0;i<total;i++){
+    var s=document.createElement('div'); s.className='slide'+(i===0?' on':'');
+    var cv=document.createElement('canvas'); cv.width=CW; cv.height=CH; s.appendChild(cv); inner.appendChild(s);
+    slides.push(cv);
+    var dt=document.createElement('span'); dt.className='dot'+(i===0?' on':''); dots.appendChild(dt);
+    if(i>0) drawSlide(cv.getContext('2d'),DATA[i-1],i+1,total);
+  }
+  fit(); window.addEventListener('resize',fit); show(0);
+}
+function fit(){
+  var st=document.getElementById('stage'), k=st.clientWidth/CW;
+  document.getElementById('inner').style.transform='scale('+k+')';
+}
+function show(i){
+  var all=document.querySelectorAll('.slide'), ds=document.querySelectorAll('.dot');
+  if(i<0) i=0; if(i>=all.length) i=all.length-1; cur=i;
+  for(var j=0;j<all.length;j++){ all[j].className='slide'+(j===i?' on':''); ds[j].className='dot'+(j===i?' on':''); }
+  document.getElementById('counter').textContent=all.length+'/'+(cur+1);
+}
+function loop(){
+  var ctx=slides[0].getContext('2d');
+  var t=(performance.now()-t0)%TOTAL;
+  coverRender(ctx,t);
+  raf=requestAnimationFrame(loop);
+}
+
+/* ---------- export ---------- */
+function dlBlob(b,n){ var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=n; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },800); }
+function saveBlob(b,n){
+  var fl=null; try{ fl=new File([b],n,{type:b.type}); }catch(e){}
+  if(fl && navigator.canShare && navigator.canShare({files:[fl]})){ navigator.share({files:[fl]}).catch(function(){ dlBlob(b,n); }); }
+  else dlBlob(b,n);
+}
+function pad(n){ return n<10?'0'+n:String(n); }
+function slidePNG(i,cb){
+  var cv=slides[i];
+  if(i===0){ cancelAnimationFrame(raf); coverRender(cv.getContext('2d'),0); }
+  cv.toBlob(function(b){ if(i===0){ t0=performance.now(); loop(); } cb(b); },'image/png');
+}
+function saveOne(){ slidePNG(cur,function(b){ saveBlob(b,'annual-leave-'+pad(cur+1)+'.png'); }); }
+function saveAll(){
+  var i=0;
+  function next(){ if(i>=slides.length) return; slidePNG(i,function(b){ dlBlob(b,'annual-leave-'+pad(i+1)+'.png'); i++; setTimeout(next,350); }); }
+  next();
+}
+async function exportVideo(){
+  var tm=document.getElementById('tm');
+  if(typeof HME==='undefined'){ tm.textContent=gx('u_err'); return; }
+  rec=true; tm.textContent=gx('u_wait'); cancelAnimationFrame(raf);
+  try{
+    var enc=await HME.createH264MP4Encoder();
+    enc.outputFilename='out.mp4'; enc.width=CW; enc.height=CH; enc.frameRate=FPS; enc.quantizationParameter=12; enc.initialize();
+    var ctx=slides[0].getContext('2d'), dt=1000/FPS, t=0;
+    await new Promise(function(done){
+      function step(){
+        if(t<=TOTAL){ coverRender(ctx,t); enc.addFrameRgba(new Uint8Array(ctx.getImageData(0,0,CW,CH).data.buffer)); t+=dt; setTimeout(step,0); }
+        else done();
+      }
+      step();
+    });
+    enc.finalize(); var u8=enc.FS.readFile(enc.outputFilename); enc.delete();
+    saveBlob(new Blob([u8],{type:'video/mp4'}),'annual-leave-cover.mp4'); tm.textContent=gx('u_done');
+  }catch(e){ tm.textContent=gx('u_err'); }
+  rec=false; t0=performance.now(); loop();
+}
+
+document.getElementById('nextBtn').onclick=function(){ show(cur+1); };
+document.getElementById('prevBtn').onclick=function(){ show(cur-1); };
+document.getElementById('saveOne').onclick=saveOne;
+document.getElementById('saveAll').onclick=saveAll;
+document.getElementById('saveVid').onclick=exportVideo;
+
+async function init(){
+  try{
+    await document.fonts.load('900 150px Tajawal');
+    await document.fonts.load('800 72px Tajawal');
+    await document.fonts.load('700 44px Tajawal');
+    await document.fonts.load('500 50px Tajawal');
+    await document.fonts.ready;
+  }catch(e){}
+  readData(); build(); t0=performance.now(); loop();
+  window.__ready=true;
+}
+init();
+</script>
+</body>
+</html>
