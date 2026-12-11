@@ -1,0 +1,16 @@
+{
+  "extraKnownMarketplaces": {
+    "majed-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "majedphotos/majed-plugins"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "content-engine-v5@majed-plugins": true,
+    "majed-video@majed-plugins": true,
+    "majed-live-stage@majed-plugins": true,
+    "majed-script@majed-plugins": true
+  }
+}
