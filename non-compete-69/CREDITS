@@ -1,0 +1,23 @@
+عدم المنافسة · المادة (٦٩) (Non-compete, Article 69): sources and third-party material
+
+Legal source
+- Omani Labour Law, issued by Royal Decree No. 53/2023, Article 69 (Chapter 3, obligations of the worker).
+  Official text: https://qanoon.om/p/2023/rd2023053/ (Official Gazette No. 1504, 30 July 2023).
+  Every on-screen statement paraphrases that article; nothing is added to it.
+- Awareness notice: هذه المعلومات لأغراض التوعية فقط ولا تُعد استشارة قانونية ملزمة، ويُرجع للنص الرسمي أو الجهة المختصة بالوزارة.
+- No ministry logo, emblem or seal is used. The vermilion «٦٩» seal is a design element of this film.
+
+Picture
+- Stroke engine (engine.js) and paper generator (paper.py): from the Lemo-Opuscar watercolor demo,
+  https://github.com/lemomo-ai/lemo-opuscar, MIT License. Render tools (core/render) from the same library, MIT.
+- All pictograms (key, figures, contract, timeline, hourglass, pin, briefcase, map, calendars, scales) drawn in code for this film.
+
+Fonts (self-hosted from Google Fonts, SIL Open Font License 1.1)
+- Amiri, by Khaled Hosny: clause lines, footer, reference card. https://fonts.google.com/specimen/Amiri
+- Aref Ruqaa, by Abdullah Aref: title, questions and labels. https://fonts.google.com/specimen/Aref+Ruqaa
+
+Music and sound (no narration)
+- Flute: VSCO 2 Community Edition (Versilian Studios), CC0 1.0.
+- Frame drum: VCSL (Versilian Community Sample Library), CC0 1.0.
+- Oud-like plucked string, drone, room tone and foley (brush, pen, page, tear, coins, stamp): synthesized in code
+  (Lemo-Opuscar core/audio pluck.py and sfx.py, MIT). Original score written for this film.
