@@ -1,0 +1,26 @@
+عُمان · لوحة لا تجفّ (Oman, a painting that never dries): third-party material
+
+Picture
+- Stroke engine (engine.js) and paper generator (paper.py, recoloured): from the Lemo-Opuscar watercolor demo,
+  https://github.com/lemomo-ai/lemo-opuscar, MIT License. Render tools (core/render) from the same library, MIT.
+- Everything else drawn in code for this film.
+
+Fonts (self-hosted from Google Fonts, SIL Open Font License 1.1)
+- Amiri, by Khaled Hosny: subtitles and measured label. https://fonts.google.com/specimen/Amiri
+- Aref Ruqaa, by Abdullah Aref: hand-written notes and title. https://fonts.google.com/specimen/Aref+Ruqaa
+
+Voice
+- Synthetic narration made offline with Piper TTS (https://github.com/OHF-Voice/piper1-gpl, GPL-3.0-or-later software),
+  voice model ar_JO-kareem-medium (distributed via k2-fsa/sherpa-onnx releases). Its model card gives the training data as
+  https://github.com/AliMokhammad/arabicttstrain/ with "License: See URL": check that source's terms before commercial use.
+  Checked with Whisper medium (OpenAI, MIT) run in sherpa-onnx (Apache-2.0). It is a machine voice, generated for this film.
+
+Music and sound
+- Flute: VSCO 2 Community Edition (Versilian Studios), CC0 1.0.
+- Frame drum: VCSL (Versilian Community Sample Library), CC0 1.0.
+- Oud-like plucked string, drone, ambience and foley: synthesized in code (Lemo-Opuscar core/audio pluck.py and sfx.py, MIT).
+- Original score written for this film.
+
+Facts
+- Jebel Shams, about 3,009 m, Oman's highest mountain. The aflaj (falaj irrigation channels) of Oman are centuries old
+  (five are a UNESCO World Heritage Site). The Sharqiya (Wahiba) Sands lie in eastern Oman.
