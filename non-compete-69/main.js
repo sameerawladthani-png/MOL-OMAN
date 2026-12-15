@@ -346,6 +346,15 @@ function buildCard() {
 }
 
 // ---------- the frame ----------
+// the maker's mark: a small, quiet "SAMEER" in the bottom-left corner for the whole film
+function mark(c, t) {
+  const a = .5 * ss(seg(t, .2, 1.0));
+  if (a <= 0) return;
+  c.save(); c.font = `700 30px ${AM}`; c.direction = 'ltr'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.letterSpacing = '6px';
+  c.shadowColor = rgba(TPAPER, .95); c.shadowBlur = 10; c.fillStyle = rgba(INK, a); c.fillText('SAMEER', 60, 1042);
+  const w = c.measureText('SAMEER').width; c.restore();
+  TXT.push({ id: 'mark', text: 'SAMEER', x0: 60, y0: 1042 - 22, x1: 60 + w, y1: 1042 + 22 });
+}
 function footer(c, t) {
   if (t < T[1] + 1.0 || t >= T[7]) return;
   const a = ss(seg(t, T[1] + 1.0, T[1] + 1.6)) * (1 - ss(seg(t, T[7] - .8, T[7] - .3)));
@@ -377,6 +386,7 @@ function render(t) {
     }
   }
   footer(c, t);
+  mark(c, t);
   render.last = t;
 }
 window.render = render;
