@@ -16,7 +16,14 @@ Fonts (self-hosted from Google Fonts, SIL Open Font License 1.1)
 - Amiri, by Khaled Hosny: clause lines, footer, reference card. https://fonts.google.com/specimen/Amiri
 - Aref Ruqaa, by Abdullah Aref: title, questions and labels. https://fonts.google.com/specimen/Aref+Ruqaa
 
-Music and sound (no narration)
+Narration
+- Arabic narration generated with ElevenLabs text to speech (https://elevenlabs.io), model eleven_v4, library voice
+  "Muafaq - Calm Saudi Teacher". Generated on the account's free plan: ElevenLabs' terms for the free plan require
+  attribution to ElevenLabs and do not allow commercial use; check the current terms, or use a paid plan, before publishing.
+  Every line was checked by speech recognition (Whisper medium, OpenAI, MIT, run in sherpa-onnx, Apache-2.0).
+  The script is in voice/lines.txt.
+
+Music and sound
 - Flute: VSCO 2 Community Edition (Versilian Studios), CC0 1.0.
 - Frame drum: VCSL (Versilian Community Sample Library), CC0 1.0.
 - Oud-like plucked string, drone, room tone and foley (brush, pen, page, tear, coins, stamp): synthesized in code

@@ -1,7 +1,8 @@
 // «عدم المنافسة · المادة (٦٩)»: a painted explainer notebook, one page per rule, no voice.
 // Pure function of t. Stroke engine: engine.js (from the Lemo-Opuscar watercolor demo, MIT).
-const T = [0, 7.5, 17.5, 27.5, 37.5, 47.5, 57.5, 67.5], END = 82.5;   // 72 BPM, 3/4: bar = 2.5 s
-const TR = [null, 'wipe', 'turn', 'turn', 'mist', 'turn', 'turn', 'mist'];
+const T = [0, 7.5, 20, 32.5, 42.5, 55, 67.5, 80], END = 95;   // 72 BPM, 3/4: bar = 2.5 s
+const TR = [null, 'wipe', 'turn', 'turn', 'mist', 'turn', 'turn', 'turn'];
+const VO = [0.4, T[1] + .9, T[2] + .9, T[3] + 1.0, T[4] + .9, T[5] + .9, T[6] + .6, T[7] + 2.4];   // narration starts (ElevenLabs, voice/NN.wav)
 window.DUR = END;
 
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
@@ -199,32 +200,32 @@ function buildTitle() {
   say(pg, 'title', 'عدم المنافسة', 960, 440, .8, { font: AR, size: 190, center: true, d: 1.6 });
   const wd = textW('عدم المنافسة', 190), U = withSeed(5, () => mk(qcurve(960 + wd / 2, 568, 960 - wd / 2, 574, -10, 20), 16, OCHRE, { a: .75, nb: 4 }));
   pg.els.push({ f: (c, tt) => drawS(c, U, eio(seg(tt, 2.4, 3.2))) });
-  say(pg, 'sub', 'المادة (٦٩) من قانون العمل العُماني', 960, 670, 3.0, { size: 62, center: true });
+  say(pg, 'sub', 'المادة (٦٩) من قانون العمل العُماني', 960, 670, 3.5, { size: 62, center: true });
   pg.seal = [960 - wd / 2 - 110, 470];
-  pg.els.push({ f: (c, tt) => stamp(c, pg.seal[0], pg.seal[1], 1.5, seg(tt, 3.9, 4.4), '٦٩', 'seal0') });
+  pg.els.push({ f: (c, tt) => stamp(c, pg.seal[0], pg.seal[1], 1.5, seg(tt, 4.5, 5.0), '٦٩', 'seal0') });
   return pg;
 }
 
 // ---------- page 1: when may it be agreed ----------
 function buildWhen() {
   const pg = newPage(1), t = pg.t;
-  heading(pg, 'متى يجوز شرط عدم المنافسة؟', t + 1.0);
-  pg.els.push(strokesEl(withSeed(101, () => keyStrokes(420, 360, 1.1)), t + 1.6, t + 2.8));
-  say(pg, 'l-key', 'أسرار العمل', 430, 520, t + 3.4, { font: AR, size: 58, center: true });
+  heading(pg, 'متى يجوز شرط عدم المنافسة؟', t + .9);
+  pg.els.push(strokesEl(withSeed(101, () => keyStrokes(420, 360, 1.1)), t + 3.4, t + 4.6));
+  say(pg, 'l-key', 'أسرار العمل', 430, 520, t + 5.6, { font: AR, size: 58, center: true });
   const ppl = comp([140, 560, 720, 840], c => { person(c, 300, 820, .78, RUST); person(c, 560, 820, .78, TEAL2); person(c, 430, 800, .9, OCHRE); }, 102);
-  pg.els.push({ sp: ppl, t0: t + 4.3, t1: t + 5.2, dir: 'up', seed: 3 });
-  say(pg, 'l-ppl', 'عملاء المنشأة', 430, 920, t + 5.3, { font: AR, size: 58, center: true });
-  say(pg, 'w1', 'إذا كان عمل العامل يُتيح له:', RX, 330, t + 2.2);
-  say(pg, 'w2', '• الاطلاع على أسرار العمل،', RX, 430, t + 3.0);
-  say(pg, 'w3', '• أو معرفة عملاء المنشأة،', RX, 520, t + 4.6);
-  say(pg, 'w4', 'بما يؤهّله لمنافسة صاحب العمل', RX, 640, t + 5.6);
+  pg.els.push({ sp: ppl, t0: t + 6.6, t1: t + 7.5, dir: 'up', seed: 3 });
+  say(pg, 'l-ppl', 'عملاء المنشأة', 430, 920, t + 7.7, { font: AR, size: 58, center: true });
+  say(pg, 'w1', 'إذا كان عمل العامل يُتيح له:', RX, 330, t + 2.6);
+  say(pg, 'w2', '• الاطلاع على أسرار العمل،', RX, 430, t + 4.7);
+  say(pg, 'w3', '• أو معرفة عملاء المنشأة،', RX, 520, t + 6.8);
+  say(pg, 'w4', 'بما يؤهّله لمنافسة صاحب العمل', RX, 640, t + 8.8);
   return pg;
 }
 
 // ---------- page 2: an agreement, valid after the contract ends ----------
 function buildAgree() {
   const pg = newPage(2), t = pg.t;
-  heading(pg, 'اتفاقٌ بين الطرفين', t + 1.0);
+  heading(pg, 'اتفاقٌ بين الطرفين', t + .9);
   pg.els.push({ sp: contractSprite(490, 470, 230, 300, 201), t0: t + 1.3, t1: t + 2.1, dir: 'up', seed: 1 });
   pg.els.push({ sp: comp([80, 380, 320, 720], c => person(c, 190, 700, 1, TEAL2), 202), t0: t + 1.8, t1: t + 2.6, dir: 'up', seed: 2 });
   pg.els.push({ sp: comp([680, 380, 920, 720], c => person(c, 800, 700, 1, OCHRE), 203), t0: t + 2.2, t1: t + 3.0, dir: 'up', seed: 4 });
@@ -232,10 +233,10 @@ function buildAgree() {
   pg.els.push({ t0: t + 3.1, t1: t + 3.7, f: (c, tt) => { drawS(c, S1, seg(tt, t + 3.1, t + 3.4)); drawS(c, S2, seg(tt, t + 3.4, t + 3.7)); } });
   say(pg, 'l-w', 'العامل', 190, 760, t + 2.7, { font: AR, size: 54, center: true });
   say(pg, 'l-e', 'صاحب العمل', 800, 760, t + 3.1, { font: AR, size: 54, center: true });
-  say(pg, 'a1', 'يتفق العامل وصاحب العمل على أن العامل:', RX, 320, t + 2.0);
-  say(pg, 'a2', '• لا ينافس صاحب العمل،', RX, 420, t + 3.2);
-  say(pg, 'a3', '• ولا يشترك في عملٍ ينافسه،', RX, 510, t + 4.0);
-  say(pg, 'a4', 'وذلك بعد انتهاء العقد', RX, 620, t + 4.8, { col: TEAL });
+  say(pg, 'a1', 'يتفق العامل وصاحب العمل على أن العامل:', RX, 320, t + 1.0);
+  say(pg, 'a2', '• لا ينافس صاحب العمل،', RX, 420, t + 2.3);
+  say(pg, 'a3', '• ولا يشترك في عملٍ ينافسه،', RX, 510, t + 4.7);
+  say(pg, 'a4', 'وذلك بعد انتهاء العقد', RX, 620, t + 7.0, { col: TEAL });
   // the timeline: time runs right to left
   const TL = withSeed(204, () => [
     mk(qcurve(1790, 935, 1010, 937, 2, 16), 46, OCHRE, { prof: 'even', nb: 5, a: .78 }),
@@ -243,9 +244,9 @@ function buildAgree() {
     mk(qcurve(980, 935, 300, 937, -2, 16), 46, TEAL2, { prof: 'even', nb: 5, a: .78 }),
     mk([[300, 937], [330, 900]], 8, '#2f6f84', { prof: 'even', nb: 0, a: .85 }),
     mk([[300, 937], [330, 974]], 8, '#2f6f84', { prof: 'even', nb: 0, a: .85 })]);
-  pg.els.push(strokesEl(TL, t + 5.4, t + 6.6));
-  say(pg, 't-a', 'مدة العقد', 1400, 870, t + 5.9, { font: AR, size: 50, center: true });
-  say(pg, 't-b', 'فترة عدم المنافسة', 640, 870, t + 6.5, { font: AR, size: 50, center: true, col: '#1f5a62' });
+  pg.els.push(strokesEl(TL, t + 6.6, t + 7.8));
+  say(pg, 't-a', 'مدة العقد', 1400, 870, t + 7.4, { font: AR, size: 50, center: true });
+  say(pg, 't-b', 'فترة عدم المنافسة', 640, 870, t + 8.0, { font: AR, size: 50, center: true, col: '#1f5a62' });
   return pg;
 }
 
@@ -253,48 +254,47 @@ function buildAgree() {
 function buildName() {
   const pg = newPage(3), t = pg.t;
   heading(pg, 'يجب أن يُحدِّد الاتفاق:', t + 1.0);
-  pg.els.push({ sp: comp([1340, 300, 1620, 700], c => hourglass(c, 1480, 500), 301), t0: t + 1.5, t1: t + 2.3, dir: 'up', seed: 1 });
-  pg.els.push({ f: (c, tt) => { const a = ss(seg(tt, t + 2.3, t + 2.7)); if (a <= 0) return; c.save(); c.setLineDash([6, 10]); c.lineDashOffset = -tt * 60; c.strokeStyle = rgba(OCHRE, .9 * a); c.lineWidth = 4; c.beginPath(); c.moveTo(1480, 495); c.lineTo(1480, 590); c.stroke(); c.restore(); } });
-  say(pg, 'n1', 'الزمان', 1480, 760, t + 2.3, { font: AR, size: 66, center: true });
-  pg.els.push({ sp: comp([850, 270, 1070, 640], c => pin(c, 960, 560, 1.9), 302), t0: t + 2.7, t1: t + 3.5, dir: 'up', seed: 2 });
-  say(pg, 'n2', 'المكان', 960, 760, t + 3.5, { font: AR, size: 66, center: true });
-  pg.els.push({ sp: comp([260, 320, 620, 640], c => briefcase(c, 440, 520), 303), t0: t + 3.9, t1: t + 4.7, dir: 'up', seed: 3 });
-  say(pg, 'n3', 'نوع العمل', 440, 760, t + 4.7, { font: AR, size: 66, center: true });
-  say(pg, 'n4', 'تحديداً واضحاً في الاتفاق', 960, 900, t + 5.2, { size: 50, center: true, col: BROWN });
+  pg.els.push({ sp: comp([1340, 300, 1620, 700], c => hourglass(c, 1480, 500), 301), t0: t + 3.3, t1: t + 4.1, dir: 'up', seed: 1 });
+  pg.els.push({ f: (c, tt) => { const a = ss(seg(tt, t + 4.1, t + 4.5)); if (a <= 0) return; c.save(); c.setLineDash([6, 10]); c.lineDashOffset = -tt * 60; c.strokeStyle = rgba(OCHRE, .9 * a); c.lineWidth = 4; c.beginPath(); c.moveTo(1480, 495); c.lineTo(1480, 590); c.stroke(); c.restore(); } });
+  say(pg, 'n1', 'الزمان', 1480, 760, t + 4.1, { font: AR, size: 66, center: true });
+  pg.els.push({ sp: comp([850, 270, 1070, 640], c => pin(c, 960, 560, 1.9), 302), t0: t + 4.3, t1: t + 5.0, dir: 'up', seed: 2 });
+  say(pg, 'n2', 'المكان', 960, 760, t + 5.0, { font: AR, size: 66, center: true });
+  pg.els.push({ sp: comp([260, 320, 620, 640], c => briefcase(c, 440, 520), 303), t0: t + 5.3, t1: t + 6.0, dir: 'up', seed: 3 });
+  say(pg, 'n3', 'نوع العمل', 440, 760, t + 6.0, { font: AR, size: 66, center: true });
   return pg;
 }
 
 // ---------- page 4: the limits of place and time ----------
 function buildLimits() {
   const pg = newPage(4), t = pg.t;
-  heading(pg, 'حدود الشرط', t + 1.0);
+  heading(pg, 'حدود الشرط', t + .9);
   const blob = ell(1400, 430, 270, 165, 60, .28);
   pg.els.push({ sp: comp([1060, 220, 1760, 640], c => {
     washPoly(c, ell(1400, 440, 340, 200, 50, .3), '#e2d3b2', .35, 2, 3);
     washPoly(c, blob, '#a9c08a', .55, 3, 3); washPoly(c, ell(1390, 440, 160, 90, 40, .3), '#8fae6e', .3, 2, 2);
-  }, 401), t0: t + 1.4, t1: t + 2.3, dir: 'left', seed: 1 });
-  pg.els.push({ f: (c, tt) => { const p = seg(tt, t + 2.3, t + 3.0); if (p <= 0) return; const m = Math.max(2, Math.round(blob.length * p));
+  }, 401), t0: t + .9, t1: t + 1.8, dir: 'left', seed: 1 });
+  pg.els.push({ f: (c, tt) => { const p = seg(tt, t + 1.8, t + 2.5); if (p <= 0) return; const m = Math.max(2, Math.round(blob.length * p));
     c.save(); c.setLineDash([16, 12]); c.strokeStyle = rgba(INK2, .8); c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); blob.slice(0, m).forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); c.restore(); } });
-  pg.els.push({ sp: comp([1340, 320, 1460, 480], c => pin(c, 1400, 430, .9), 402), t0: t + 2.6, t1: t + 3.0, dir: 'up', seed: 2 });
-  say(pg, 'p1', 'المكان', 1400, 680, t + 2.8, { font: AR, size: 60, center: true });
-  say(pg, 'p2', 'لا يتجاوز النطاق الجغرافي', 1400, 775, t + 3.3, { size: 48, center: true });
-  say(pg, 'p3', 'الذي يمارس فيه صاحب العمل نشاطه', 1400, 845, t + 4.0, { size: 48, center: true });
-  pg.els.push({ sp: comp([280, 260, 760, 600], c => { calendar(c, 640, 440); calendar(c, 400, 440); }, 403), t0: t + 4.7, t1: t + 5.5, dir: 'left', seed: 3 });
-  say(pg, 'c1', '١', 640, 470, t + 5.3, { size: 120, center: true, d: .5 });
-  say(pg, 'c2', '٢', 400, 470, t + 5.7, { size: 120, center: true, d: .5 });
+  pg.els.push({ sp: comp([1340, 320, 1460, 480], c => pin(c, 1400, 430, .9), 402), t0: t + 2.1, t1: t + 2.5, dir: 'up', seed: 2 });
+  say(pg, 'p1', 'المكان', 1400, 680, t + 2.2, { font: AR, size: 60, center: true });
+  say(pg, 'p2', 'لا يتجاوز النطاق الجغرافي', 1400, 775, t + 2.4, { size: 48, center: true });
+  say(pg, 'p3', 'الذي يمارس فيه صاحب العمل نشاطه', 1400, 845, t + 3.9, { size: 48, center: true });
+  pg.els.push({ sp: comp([280, 260, 760, 600], c => { calendar(c, 640, 440); calendar(c, 400, 440); }, 403), t0: t + 6.0, t1: t + 6.8, dir: 'left', seed: 3 });
+  say(pg, 'c1', '١', 640, 470, t + 6.4, { size: 120, center: true, d: .5 });
+  say(pg, 'c2', '٢', 400, 470, t + 6.8, { size: 120, center: true, d: .5 });
   const BAR = withSeed(404, () => mk([[220, 290], [222, 600]], 20, VERM, { prof: 'even', nb: 4, a: .9 }));
-  pg.els.push({ t0: t + 6.0, t1: t + 6.4, f: (c, tt) => drawS(c, BAR, eio(seg(tt, t + 6.0, t + 6.4))) });
-  say(pg, 'c3', 'حدٌّ أقصى', 220, 250, t + 6.2, { font: AR, size: 44, center: true, col: VERM });
-  say(pg, 'q1', 'المدة', 500, 680, t + 6.0, { font: AR, size: 60, center: true });
-  say(pg, 'q2', 'لا تزيد على سنتين (٢)', 500, 775, t + 6.4, { size: 48, center: true });
+  pg.els.push({ t0: t + 8.3, t1: t + 8.7, f: (c, tt) => drawS(c, BAR, eio(seg(tt, t + 8.3, t + 8.7))) });
+  say(pg, 'c3', 'حدٌّ أقصى', 220, 250, t + 8.5, { font: AR, size: 44, center: true, col: VERM });
+  say(pg, 'q1', 'المدة', 500, 680, t + 7.2, { font: AR, size: 60, center: true });
+  say(pg, 'q2', 'لا تزيد على سنتين (٢)', 500, 775, t + 7.6, { size: 48, center: true });
   return pg;
 }
 
 // ---------- page 5: when the employer cannot hold to it ----------
 function buildVoid() {
   const pg = newPage(5), t = pg.t;
-  heading(pg, 'متى لا يحق لصاحب العمل التمسك بالشرط؟', t + 1.0, 160, 64);
-  const sp = contractSprite(420, 610, 260, 330, 501), tear0 = t + 4.4, jag = y => 420 + 18 * Math.sin(y / 17) + 10 * Math.sin(y / 7.3);
+  heading(pg, 'متى لا يحق لصاحب العمل التمسك بالشرط؟', t + .9, 160, 64);
+  const sp = contractSprite(420, 610, 260, 330, 501), tear0 = t + 6.9, jag = y => 420 + 18 * Math.sin(y / 17) + 10 * Math.sin(y / 7.3);
   say(pg, 'k0', 'شرط عدم المنافسة', 420, 380, t + 1.8, { font: AR, size: 50, center: true });
   pg.els.push({ t0: t + 1.4, t1: t + 2.2, f: (c, tt) => {
     const p = seg(tt, t + 1.4, t + 2.2); if (p <= 0) return; const q = eio(seg(tt, tear0, tear0 + .7));
@@ -302,28 +302,28 @@ function buildVoid() {
     for (const side of [-1, 1]) { c.save(); c.translate(side * 46 * q, 14 * q * (side < 0 ? 1 : .4)); c.translate(420, 780); c.rotate(side * .07 * q); c.translate(-420, -780);
       c.beginPath(); c.moveTo(side < 0 ? 0 : 1000, sp.y0 - 10); for (let y = sp.y0 - 10; y <= sp.y1 + 10; y += 6) c.lineTo(jag(y), y); c.lineTo(side < 0 ? 0 : 1000, sp.y1 + 10); c.closePath(); c.clip();
       c.drawImage(sp.cv, sp.x0, sp.y0); c.restore(); } } });
-  pg.badges = [[1765, 420, 1, t + 2.5], [1765, 650, 2, t + 5.0]];
+  pg.badges = [[1765, 420, 1, t + 3.8], [1765, 650, 2, t + 7.8]];
   pg.els.push({ f: (c, tt) => { for (const [x, y, n, t0] of pg.badges) badge(c, x, y, n, seg(tt, t0, t0 + .4)); } });
-  say(pg, 'v1', 'إذا أنهى صاحب العمل العقد', 1710, 420, t + 2.6);
-  say(pg, 'v2', 'دون أن يقع من العامل ما يبرر ذلك', 1710, 500, t + 3.3);
-  say(pg, 'v3', 'إذا وقع من صاحب العمل', 1710, 650, t + 5.1);
-  say(pg, 'v4', 'ما يبرر إنهاء العامل للعقد', 1710, 730, t + 5.8);
+  say(pg, 'v1', 'إذا أنهى صاحب العمل العقد', 1710, 420, t + 3.9);
+  say(pg, 'v2', 'دون أن يقع من العامل ما يبرر ذلك', 1710, 500, t + 4.9);
+  say(pg, 'v3', 'إذا وقع من صاحب العمل', 1710, 650, t + 7.9);
+  say(pg, 'v4', 'ما يبرر إنهاء العامل للعقد', 1710, 730, t + 9.2);
   return pg;
 }
 
 // ---------- page 6: breach, compensation, and the void ----------
 function buildBreach() {
-  const pg = newPage(6), t = pg.t, tip0 = t + 4.4;
-  heading(pg, 'إذا أخلّ العامل بالشرط', t + 1.0);
+  const pg = newPage(6), t = pg.t, tip0 = t + 6.4;
+  heading(pg, 'إذا أخلّ العامل بالشرط', t + .9);
   pg.coins = tt => Math.min(6, Math.floor(seg(tt, tip0, tip0 + 1.4) * 6.99));
   pg.th = tt => .03 * Math.sin(tt * 1.6) * (1 - seg(tt, tip0, tip0 + .3)) + .3 * eio(seg(tt, tip0 + .3, tip0 + 1.8)) + .01 * Math.sin(tt * 2.2) * seg(tt, tip0 + 1.8, tip0 + 2.4);
-  pg.els.push({ t0: t + 1.3, t1: t + 2.3, f: (c, tt) => { const p = seg(tt, t + 1.3, t + 2.3); if (p <= 0) return;
+  pg.els.push({ t0: t + 1.0, t1: t + 2.0, f: (c, tt) => { const p = seg(tt, t + 1.0, t + 2.0); if (p <= 0) return;
     c.save(); if (p < 1) revClip(c, { x0: 60, y0: 280, x1: 840, y1: 860 }, p, 'up', 2); scales(c, 450, 560, pg.th(tt), pg.coins(tt), 601); c.restore(); } });
-  say(pg, 'b1', 'يحق لصاحب العمل طلب التعويض', RX, 320, t + 2.0);
-  say(pg, 'b2', 'دون المبالغة في طلبه', RX, 405, t + 2.8);
-  say(pg, 'b3', 'فإن بالغ ليُجبر العامل على البقاء لديه', RX, 560, t + 4.3, { col: '#5a2a1c' });
-  say(pg, 'b4', 'اعتُبر الاتفاق باطلاً', RX, 650, t + 5.6, { col: '#5a2a1c' });
-  pg.voidAt = t + 6.6;
+  say(pg, 'b1', 'يحق لصاحب العمل طلب التعويض', RX, 320, t + 2.7);
+  say(pg, 'b2', 'دون المبالغة في طلبه', RX, 405, t + 4.7);
+  say(pg, 'b3', 'فإن بالغ بقصد إجبار العامل على البقاء لديه', RX, 560, t + 5.8, { col: '#5a2a1c' });
+  say(pg, 'b4', 'اعتُبر الاتفاق باطلاً', RX, 650, t + 10.0, { col: '#5a2a1c' });
+  pg.voidAt = t + 11.0;
   pg.els.push({ f: (c, tt) => stamp(c, 610, 245, 1.7, seg(tt, pg.voidAt, pg.voidAt + .5), 'باطل', 'void', 74, 54, -.12) });
   return pg;
 }
@@ -400,14 +400,15 @@ function buildEvents() {
       const cx = e.sp ? (e.sp.x0 + e.sp.x1) / 2 : 960; EV.push({ t: e.t0, type: 'brush', d: e.t1 - e.t0, pan: clamp((cx - 960) / 1200, -.7, .7), page: i }); }
     for (const x of pg.tx) EV.push({ t: x.t0, type: 'pen', d: x.d, pan: clamp((x.x - 960) / 1400, -.6, .6) });
   });
-  EV.push({ t: 1.2, type: 'brush', d: 2.4, pan: 0 }, { t: 3.9, type: 'stamp' });
+  EV.push({ t: 1.2, type: 'brush', d: 2.4, pan: 0 }, { t: 4.5, type: 'stamp' });
   for (let i = 1; i < T.length; i++) EV.push({ t: TR[i] === 'mist' ? T[i] - .8 : T[i], type: TR[i], d: .9 });
   EV.push({ t: T[2] + 3.1, type: 'sign', d: .6 });
-  EV.push({ t: T[5] + 4.4, type: 'tear', d: .7 });
+  EV.push({ t: T[5] + 6.9, type: 'tear', d: .7 });
   const p6 = PAGES[6];
-  for (let k = 1; k <= 6; k++) EV.push({ t: T[6] + 4.4 + (k - .5) * 1.4 / 7, type: 'coin', k });
-  EV.push({ t: T[6] + 4.7, type: 'creak', d: 1.5 }, { t: p6.voidAt, type: 'stamp', big: 1 }, { t: T[7] + 4.6, type: 'stamp' });
+  for (let k = 1; k <= 6; k++) EV.push({ t: T[6] + 6.4 + (k - .5) * 1.4 / 7, type: 'coin', k });
+  EV.push({ t: T[6] + 6.7, type: 'creak', d: 1.5 }, { t: p6.voidAt, type: 'stamp', big: 1 }, { t: T[7] + 4.6, type: 'stamp' });
   T.forEach((t, i) => EV.push({ t, type: 'sec', i }));
+  VO.forEach((t, i) => EV.push({ t, type: 'vo', i }));
   return EV.sort((a, b) => a.t - b.t);
 }
 

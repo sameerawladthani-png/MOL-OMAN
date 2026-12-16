@@ -1,4 +1,5 @@
-# Score, foley and ambience for «عدم المنافسة · المادة (٦٩)» → out/mix.wav (48 kHz stereo). No voice: the text carries the film.
+# Score, foley, ambience and narration for «عدم المنافسة · المادة (٦٩)» → out/mix.wav (48 kHz stereo).
+# Narration: ElevenLabs (voice/NN.mp3), sped up ×1.08 into voice/NN.wav (see build.sh).
 # Run with the library's Python: "$LIB/.venv/bin/python" mix.py   (LIB = the Lemo-Opuscar library folder)
 import os, sys, json
 import numpy as np, soundfile as sf
@@ -48,16 +49,18 @@ for dt, p, d in [(BAR, 'A4', .9), (BAR + BEAT, 'Bb4', .5), (BAR + 1.6 * BEAT, 'A
     flute(p, T[2] + dt, d, .38, .35, .5)                    # the flute answers on the agreement page
 flute('D5', T[4] + 1.2, 3.2, .4, .1, .5)                    # limits: one held note
 drone(T[5], T[6] - T[5] + .5, .05)                          # page 5: sparse, then the tear lands on a low D
-for k in range(3): oud(['D3', 'A3', 'F#3'][k], T[5] + k * BAR, 1.6, .38)
-oud('D2', T[5] + 4.4, 4.0, .55, pan=0)
+TEAR = next(e['t'] for e in ev if e['type'] == 'tear'); VOID = next(e['t'] for e in ev if e['type'] == 'stamp' and e.get('big'))
+for k in range(4): oud(['D3', 'A3', 'F#3', 'A3'][k], T[5] + k * BAR, 1.6, .38)
+oud('D2', TEAR, 4.0, .55, pan=0)
 arp(T[6], 2, .34, 1); drums(T[6], 1, .4)                    # page 6: arpeggio, then silence before «باطل»
-drum('large', T[6] + 6.6, .75, 0, .9); oud('D2', T[6] + 6.6, 3.5, .5, pan=0)
+arp(T[6] + 2 * BAR, 1, .3, 3)
+drum('large', VOID, .75, 0, .9); oud('D2', VOID, 3.5, .5, pan=0)
 drone(T[7] - .5, DUR - T[7] + .5, .04); motif(T[7] + BAR, .52); flute('D5', T[7] + 2 * BAR + .4, 4.0, .35, .1, .45)
 oud('D2', T[7] + 2 * BAR, 6.0, .42, pan=0)
 def gate(x, a, b, f=.15):
     i0, i1 = int(a * SR), int(b * SR); g = np.ones(len(x), np.float32)
     g[i0:i1] = 0; k = int(f * SR); g[max(0, i0 - k):i0] = np.linspace(1, 0, min(k, i0)); x *= g[:, None]
-gate(mus, T[6] + 5.85, T[6] + 6.58, .3)                    # 0.7 s of silence before the stamp
+gate(mus, VOID - .75, VOID - .02, .3)                      # 0.7 s of silence before the stamp
 mus = S.room(mus, size=.5, mix=.22)[:N]
 
 # ---------------- ambience: a quiet room ----------------
@@ -100,10 +103,25 @@ for e in ev:
     elif ty == 'coin': add(fol, coin(e['k']), t, .07, -.35)
     elif ty == 'creak': add(fol, creak(e['d']), t, .03, -.2)
 
+# ---------------- narration ----------------
+vo = np.zeros(N, np.float32); act = np.zeros(N, np.float32)
+for e in ev:
+    if e['type'] != 'vo': continue
+    x, sr = sf.read(os.path.join(HERE, 'voice', f"{e['i']:02d}.wav"), dtype='float32')
+    assert sr == SR, sr
+    if x.ndim > 1: x = x.mean(1)
+    x = hp(x, 70); s0 = int(e['t'] * SR); n = min(len(x), N - s0)
+    vo[s0:s0 + n] += x[:n]; act[s0:s0 + n] = 1
+
 # ---------------- mix ----------------
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x) > 1e-4] ** 2) + 1e-12)
-out = mus * (.12 / rms(mus.mean(1))) + amb + fol
+vo *= .2 / rms(vo)
+k = int(.3 * SR); duck = np.convolve(act, np.ones(k) / k, 'same')
+duck_m = 1 - duck * (1 - 10 ** (-8 / 20)); duck_f = 1 - duck * (1 - 10 ** (-6 / 20))
+out = mus * (.2 / rms(mus.mean(1)) * 10 ** (-12 / 20)) * duck_m[:, None] + (amb + fol) * duck_f[:, None]
+out += vo[:, None]
 for ch in range(2): out[:, ch] = limit(out[:, ch], .95)
 os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
 sf.write(os.path.join(HERE, 'out', 'mix.wav'), out[:int(DUR * SR)], SR)
-print('mix', round(DUR, 2), 's · music rms', round(float(rms(mus.mean(1))), 3))
+sf.write(os.path.join(HERE, 'out', 'voice_only.wav'), vo[:int(DUR * SR)], SR)
+print('mix', round(DUR, 2), 's · voice rms', round(float(rms(vo)), 3))

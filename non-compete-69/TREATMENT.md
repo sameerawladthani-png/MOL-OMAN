@@ -1,6 +1,6 @@
 # عدم المنافسة · المادة (٦٩) (Non-compete, Article 69)
 
-Watercolor Brush style · 80 s · 1920×1080 · Arabic on-screen text only, **no narration** · music and foley.
+Watercolor Brush style · 95 s · 1920×1080 · Arabic on-screen text, with Arabic narration added later (ElevenLabs, see voice/lines.txt) · music and foley.
 Source of every legal statement: Omani Labour Law, Royal Decree 53/2023, Article 69 (official text, qanoon.om/p/2023/rd2023053/).
 
 ## 1. Three candidate structures
