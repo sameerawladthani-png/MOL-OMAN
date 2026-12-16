@@ -1,0 +1,25 @@
+لبوشر.. نصنع الفارق (campaign reel for Rabia bin Saeed Awladthani): sources and third-party material
+
+Content
+- Every name, date, post, qualification and goal on screen comes from the campaign profile supplied by the client
+  (three-page PDF: profile, campaign goals, qualifications, work experience). Wording is quoted or lightly shortened;
+  nothing is added. The closing line «٣٨ عامًا من الخبرة، و٩ أهداف لبوشر» summarizes the profile's own figures
+  (38 years of service, 9 goals).
+- Photo: the candidate's portrait from page 1 of that profile, background removed with rembg
+  (isnet-general-use model, MIT / Apache-2.0) and faded at the bottom. Used for his own campaign, as supplied.
+- Colors and the diagonal bars and diamond follow the profile's design.
+
+Picture
+- Stroke engine (engine.js) and paper generator (paper.py): from the Lemo-Opuscar watercolor demo,
+  https://github.com/lemomo-ai/lemo-opuscar, MIT License. Render tools (core/render) from the same library, MIT.
+- Icons (buildings, fort and palm, rings, people, ground, growth, shop, summit flag, team) drawn in code for this reel.
+
+Fonts (SIL Open Font License 1.1)
+- Cairo, by Mohamed Gaber and Accademia di Belle Arti di Urbino, via @fontsource/cairo. https://fonts.google.com/specimen/Cairo
+- Amiri, by Khaled Hosny (the SAMEER mark). https://fonts.google.com/specimen/Amiri
+
+Music and sound (no narration)
+- Original score written for this reel (D major, 100 BPM).
+- Strings, brass, harp, timpani, glockenspiel and drums: VSCO 2 Community Edition (Versilian Studios / Sam Gossner)
+  and VCSL (Versilian Community Sample Library), CC0 1.0.
+- Whooshes, brush, ticks and impacts: synthesized in code (Lemo-Opuscar core/audio sfx.py, MIT).
