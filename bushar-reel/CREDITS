@@ -12,7 +12,7 @@ Content
 Picture
 - Stroke engine (engine.js) and paper generator (paper.py): from the Lemo-Opuscar watercolor demo,
   https://github.com/lemomo-ai/lemo-opuscar, MIT License. Render tools (core/render) from the same library, MIT.
-- Icons (buildings, fort and palm, rings, people, ground, growth, shop, summit flag, team) drawn in code for this reel.
+- Icons (buildings, fort and palm, rings, people, fishing boat, growth, shop, summit flag, team) drawn in code for this reel.
 
 Fonts (SIL Open Font License 1.1)
 - Cairo, by Mohamed Gaber and Accademia di Belle Arti di Urbino, via @fontsource/cairo. https://fonts.google.com/specimen/Cairo
