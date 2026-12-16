@@ -1,0 +1,33 @@
+Professional bio reel of Rabia bin Saeed Awladthani (سيرة مهنية): sources and third-party material
+
+Purpose
+- A career profile (CV) only: birth year, years of public service, posts held and certificates.
+  It carries no election, candidacy, campaign or place-specific content, and is meant to be used as a professional bio,
+  not as campaign material.
+
+Content
+- Every fact on screen comes from the profile supplied by the client (PDF: personal data, work experience,
+  qualifications). Wording is quoted or lightly shortened; nothing is added.
+- Photo: the portrait from page 1 of that profile, background removed with rembg (isnet-general-use model,
+  MIT / Apache-2.0) and faded at the bottom, as supplied by the client.
+- Colors and the diagonal bars and diamond follow the profile's design.
+
+Picture
+- Stroke engine (engine.js) and paper generator (paper.py): from the Lemo-Opuscar watercolor demo,
+  https://github.com/lemomo-ai/lemo-opuscar, MIT License. Render tools (core/render) from the same library, MIT.
+- Icons (clipboard, people, speech bubbles, buildings, gear, briefcase) drawn in code for this reel.
+
+Fonts (SIL Open Font License 1.1)
+- Cairo, by Mohamed Gaber and Accademia di Belle Arti di Urbino, via @fontsource/cairo. https://fonts.google.com/specimen/Cairo
+
+Narration
+- Synthetic Arabic narration generated with ElevenLabs (https://elevenlabs.io), model eleven_v4, voice "Muafaq - Calm Saudi Teacher",
+  on the account owner's plan. On the ElevenLabs free plan, output is for non-commercial use and must credit ElevenLabs
+  (for example "Voice: ElevenLabs"); a paid plan is needed for commercial use. It is a machine voice.
+  Script in voice/lines.txt; every take checked with Whisper medium (OpenAI, MIT) in sherpa-onnx (Apache-2.0).
+
+Music and sound
+- Original score written for this reel (D major, 100 BPM).
+- Strings, brass, harp, timpani, glockenspiel and drums: VSCO 2 Community Edition (Versilian Studios / Sam Gossner)
+  and VCSL (Versilian Community Sample Library), CC0 1.0.
+- Whooshes, brush, ticks and impacts: synthesized in code (Lemo-Opuscar core/audio sfx.py, MIT).
