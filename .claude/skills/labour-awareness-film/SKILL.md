@@ -37,7 +37,7 @@ Copy that folder to start a new film; it holds every piece of the method. Read i
   Short sentences, large type, high contrast. Numbers in Arabic-Indic digits.
 - Always present: the footer «المادة (NN) · قانون العمل العُماني» bottom-right and the
   maker's mark `mark(c,t)`: «SAMEER», Amiri 30 px, bottom-left at (60,1042), alpha about .5, the whole film.
-  Sameer wants only the video mark, no Git tag.
+  Sameer wants only the video mark, no Git tag. Drop the mark when he asks (he removed it from bushar-reel).
 
 ## 3. Narration with ElevenLabs
 - Script: one line per page in `voice/lines.txt` (`NN  text`), fully voweled (تشكيل) where a word could be misread,
@@ -56,6 +56,15 @@ Copy that folder to start a new film; it holds every piece of the method. Read i
 - Mix (mix.py): voice normalized to rms .2, high-pass 70 Hz, music ducked -8 dB and ambience/foley -6 dB
   under the voice with .3 s smoothing; writes `out/mix.wav` and `out/voice_only.wav`.
 
+## 3b. Free offline voice: Kareem (no credits)
+- Piper `ar_JO-kareem-medium` at `/root/tts/vits-piper-ar_JO-kareem-medium`; tools in `bushar-reel/tts/`
+  (`lines.py` fully voweled with pausal sukun, `best.py DIR OUT 0.95 [indexes]` keeps the take Whisper hears best).
+  Speed x1.06 and trim leading silence (see bushar-reel/build.sh). Use it when ElevenLabs is not suitable,
+  e.g. election or political campaign content (ElevenLabs restricts that use), or when Sameer asks for Kareem.
+- A short phrase alone can come out weak («نصنع» heard as «نسمع»): take it from inside a longer, clean take instead.
+- Keep big hits, crashes and whooshes off the words; duck the music deeper under key lines; check voice_only too,
+  since Whisper can flip ن/م over music even at +17 dB voice-to-music.
+
 ## 4. Checks (I cannot listen, so check by machine)
 - Each take: `python3 .claude/skills/labour-awareness-film/scripts/asr_lines.py voice/*.wav`
   (Whisper medium, sherpa-onnx, at `/root/tts/sherpa-onnx-whisper-medium`). Compare with lines.txt.
@@ -64,6 +73,11 @@ Copy that folder to start a new film; it holds every piece of the method. Read i
 - Final film: `sh .claude/skills/labour-awareness-film/scripts/check_film.sh FILM.mp4 "<VO times>"`
   expects the right duration, no black frames, I about -14 LUFS, and every line recognized over the music.
 - Look at style frames for every page before the full render.
+
+## 4b. Vertical reels (Instagram, TikTok)
+- Reference: `bushar-reel/` (1080x1920): engine.js with `W = 1080, H = 1920`, `--size 1080x1920` on still, readcheck and video.
+- Safe zone: text between y 250 and 1560, left of x 960. Bold modern Arabic: Cairo (fonts/cairo-*.woff2, OFL).
+- Facts only from the client's material; a supplied photo can be cut out with rembg (isnet-general-use) in a scratch venv.
 
 ## 5. Deliver
 - Commit source and the final mp4 + poster.jpg on the session's branch and push; send the mp4 with SendUserFile.

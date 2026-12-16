@@ -6,6 +6,8 @@ LIB=${LIB:-/root/lemo-opuscar}
 HERE=$(cd "$(dirname "$0")" && pwd)
 export LIB
 [ -f "$LIB/core/render/video.mjs" ] || { echo "set LIB to the library folder"; exit 1; }
+# narration: Kareem takes (voice/kareem/NN.wav, made by tts/best.py; 00 is cut from the 07 take) sped up x1.06
+for f in "$HERE"/voice/kareem/0*.wav; do ffmpeg -loglevel error -y -i "$f" -af "atempo=1.06,silenceremove=start_periods=1:start_threshold=-50dB" -ar 48000 -ac 1 "$HERE/voice/$(basename "$f")"; done
 [ -f "$HERE/paper.jpg" ] || (cd "$HERE" && "$LIB/.venv/bin/python" paper.py)
 "$LIB/.venv/bin/python" "$LIB/core/audio/sampler.py" --need "$HERE/mix.py"
 cd "$LIB"

@@ -18,7 +18,13 @@ Fonts (SIL Open Font License 1.1)
 - Cairo, by Mohamed Gaber and Accademia di Belle Arti di Urbino, via @fontsource/cairo. https://fonts.google.com/specimen/Cairo
 - Amiri, by Khaled Hosny (the SAMEER mark). https://fonts.google.com/specimen/Amiri
 
-Music and sound (no narration)
+Narration
+- Synthetic Arabic narration made offline with Piper TTS (https://github.com/OHF-Voice/piper1-gpl, GPL-3.0-or-later software),
+  voice model ar_JO-kareem-medium (distributed via k2-fsa/sherpa-onnx releases). Its model card gives the training data as
+  https://github.com/AliMokhammad/arabicttstrain/ with "License: See URL": check that source's terms before commercial use.
+  It is a machine voice. Script in voice/lines.txt; every take checked with Whisper medium (OpenAI, MIT) in sherpa-onnx (Apache-2.0).
+
+Music and sound
 - Original score written for this reel (D major, 100 BPM).
 - Strings, brass, harp, timpani, glockenspiel and drums: VSCO 2 Community Edition (Versilian Studios / Sam Gossner)
   and VCSL (Versilian Community Sample Library), CC0 1.0.
