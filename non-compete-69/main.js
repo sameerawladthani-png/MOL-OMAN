@@ -1,4 +1,4 @@
-// «عدم المنافسة · المادة (٦٩)»: a painted explainer notebook, one page per rule, no voice.
+// «عدم المنافسة · المادة (٦٩)»: a painted explainer notebook, one page per rule, with Arabic narration (ElevenLabs).
 // Pure function of t. Stroke engine: engine.js (from the Lemo-Opuscar watercolor demo, MIT).
 const T = [0, 7.5, 20, 32.5, 42.5, 55, 67.5, 80], END = 95;   // 72 BPM, 3/4: bar = 2.5 s
 const TR = [null, 'wipe', 'turn', 'turn', 'mist', 'turn', 'turn', 'turn'];
