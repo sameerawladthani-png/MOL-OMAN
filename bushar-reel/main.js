@@ -1,11 +1,8 @@
 // «لبوشر.. نصنع الفارق»: a vertical campaign reel for ربيع بن سعيد أولادثاني, painted in watercolor.
 // Facts and wording come only from the campaign profile he supplied (src/). Pure function of t.
 // Stroke engine: engine.js (from the Lemo-Opuscar watercolor demo, MIT). 1080x1920, 100 BPM, 4/4: bar = 2.4 s.
-// Narration: offline Piper voice ar_JO-kareem-medium (tts/), sped up x1.06 into voice/NN.wav.
 const BAR = 2.4;
-const T = [0, 4.8, 14.4, 24, 31.2, 43.2, 52.8, 67.2], END = 76.8;
-const VO = [2.05, T[1] + 1.3, T[2] + .4, T[3] + .4, T[4] + .5, T[5] + .5, T[6] + .5, T[7] + .8];   // narration starts (Kareem, voice/NN.wav)
-const ROWT = { 4: [1.4, 3.7, 6.35], 5: [.35, 4.4, 6.3], 6: [.35, 3.9, 9.95] };                  // each goal row appears just before it is spoken
+const T = [0, 4.8, 12, 21.6, 26.4, 33.6, 40.8, 48], END = 57.6;
 window.DUR = END;
 
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
@@ -240,7 +237,7 @@ function buildMan() {
   pg.els.push({ f: (c, tt) => portrait(c, 540, 1080, 1.78, seg(tt, t + .5, t + 1.3)) });
   say(pg, 'n1', 'ربيع بن سعيد', W / 2, 1200, t + 1.5, { size: 100, w: 800, center: true, col: NAVY });
   say(pg, 'n2', 'أولادثاني', W / 2, 1335, t + 2.1, { size: 130, w: 900, center: true, col: BLUE });
-  say(pg, 'n3', 'ابن الغبرة الشمالية، ولاية بوشر', W / 2, 1480, t + 3.9, { size: 52, w: 700, center: true, col: INKC, a: .85 });
+  say(pg, 'n3', 'ابن الغبرة الشمالية، ولاية بوشر', W / 2, 1480, t + 3.0, { size: 52, w: 700, center: true, col: INKC, a: .85 });
   return pg;
 }
 
@@ -311,7 +308,7 @@ function buildGoals(i, g0) {
   } else say(pg, 'gh' + i, 'أهداف الحملة', W / 2, 320, t + .15, { size: 64, w: 800, center: true, col: NAVY, a: .75 });
   cornerBars(pg, t + .1, 90 + i, [[-90, 260, 300, 70, TEAL, .85], [880, 1760, 300, 60, BLUE, .85]]);
   for (let k = 0; k < 3; k++) {
-    const g = g0 + k, [kind, lines] = GOALS[g], cy = 640 + k * 360, cx = 830, t0 = t + ROWT[i][k], col = g % 2 ? TEAL : BLUE;
+    const g = g0 + k, [kind, lines] = GOALS[g], cy = 640 + k * 360, cx = 830, t0 = t + .7 + k * 1.15, col = g % 2 ? TEAL : BLUE;
     const I = iconDisc(cx, cy, 112, col, kind, 200 + g);
     pg.els.push({ f: (c, tt) => { const p = seg(tt, t0, t0 + .35); if (p <= 0) return; const s = .6 + .4 * eo(p) + .06 * Math.sin(Math.PI * p);
       c.save(); c.globalAlpha = ss(p * 1.5); c.translate(cx, cy); c.scale(s, s); c.translate(-cx, -cy); c.drawImage(I.disc.cv, I.disc.x0, I.disc.y0); c.restore();
@@ -319,8 +316,10 @@ function buildGoals(i, g0) {
     pg.els.push({ f: (c, tt) => { const p = seg(tt, t0 + .2, t0 + .45); if (p <= 0) return; const bx = cx + 82, by = cy - 86;
       c.save(); c.globalAlpha = ss(p); withSeed(300 + g, () => washPoly(c, ell(bx, by, 40, 40, 24, .08), NAVY, .95, 3, 1));
       c.font = `900 50px ${CA}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = WHITE; c.fillText(ar(g + 1), bx, by + 2); c.restore(); } });
-    const n = lines.length, LH = 74;
-    lines.forEach((ln, j) => say(pg, `g${g}_${j}`, ln, 670, cy + (j - (n - 1) / 2) * LH, t0 + .35 + j * .2, { size: 56, w: j === 0 ? 900 : 700, col: j === 0 ? NAVY : INKC, maxW: 610, d: .35 }));
+    const all = ['السعي في', ...lines], n = all.length, LH = 70;          // each goal opens with «السعي في»
+    all.forEach((ln, j) => say(pg, `g${g}_${j}`, ln, 670, cy + (j - (n - 1) / 2) * LH, t0 + .35 + j * .18, j === 0
+      ? { size: 46, w: 800, col: TEAL, d: .3 }
+      : { size: 54, w: j === 1 ? 900 : 700, col: j === 1 ? NAVY : INKC, maxW: 610, d: .35 }));
   }
   return pg;
 }
@@ -333,13 +332,13 @@ function buildClose() {
   pg.els.push({ sp: D, t0: t + .1, t1: t + .7, dir: 'up', seed: 9 });
   cornerBars(pg, t + .2, 111, [[-140, 640, 560, 120, NAVY, .9], [-40, 820, 420, 80, TEAL, .9], [720, 1930, 380, 100, BLUE, .88], [860, 1840, 300, 66, TEAL, .9]]);
   pg.els.push({ f: (c, tt) => portrait(c, 540, 880, 1.42, seg(tt, t + .3, t + 1.0)) });
-  say(pg, 'c1', 'لبوشر..', W / 2, 1040, t + 2.2, { size: 140, w: 900, center: true, col: BLUE, d: .4 });
-  say(pg, 'c2', 'نصنع الفارق', W / 2, 1215, t + 2.9, { size: 160, w: 900, center: true, col: TEAL, d: .45, maxW: 900 });
+  say(pg, 'c1', 'لبوشر..', W / 2, 1040, t + 1.1, { size: 140, w: 900, center: true, col: BLUE, d: .4 });
+  say(pg, 'c2', 'نصنع الفارق', W / 2, 1215, t + 1.6, { size: 160, w: 900, center: true, col: TEAL, d: .45, maxW: 900 });
   const U = withSeed(7, () => mk(qcurve(900, 1330, 180, 1336, -10, 18), 22, GOLD, { a: .8, nb: 5 }));
-  pg.els.push({ f: (c, tt) => drawS(c, U, eio(seg(tt, t + 4.8, t + 5.2))) });
-  pg.els.push({ f: (c, tt) => splat(c, 540, 1215, seg(tt, t + 4.75, t + 5.35), [TEAL, BLUE, GOLD], 23, 400, 36) });
-  say(pg, 'c3', 'ربيع بن سعيد أولادثاني', W / 2, 1420, t + 4.2, { size: 70, w: 800, center: true, col: NAVY });
-  say(pg, 'c4', '٣٨ عامًا من الخبرة، و٩ أهداف لبوشر', W / 2, 1530, t + 5.4, { size: 48, w: 700, center: true, col: INKC, a: .85 });
+  pg.els.push({ f: (c, tt) => drawS(c, U, eio(seg(tt, t + 2.2, t + 2.6))) });
+  pg.els.push({ f: (c, tt) => splat(c, 540, 1215, seg(tt, t + 2.1, t + 2.7), [TEAL, BLUE, GOLD], 23, 400, 36) });
+  say(pg, 'c3', 'ربيع بن سعيد أولادثاني', W / 2, 1420, t + 2.8, { size: 70, w: 800, center: true, col: NAVY });
+  say(pg, 'c4', '٣٨ عامًا من الخبرة، و٩ أهداف لبوشر', W / 2, 1530, t + 3.6, { size: 48, w: 700, center: true, col: INKC, a: .85 });
   return pg;
 }
 
@@ -375,12 +374,11 @@ function buildEvents() {
     for (const e of pg.els) if (e.t0 !== undefined && e.t1 - e.t0 >= .05) EV.push({ t: e.t0, type: 'brush', d: e.t1 - e.t0, page: i });
     for (const x of pg.tx) EV.push({ t: x.t0, type: 'pen', d: x.d });
   });
-  EV.push({ t: 1.9, type: 'hit', big: 1 }, { t: T[7] + 4.75, type: 'hit', big: 1 }, { t: T[2] + 2.0, type: 'hit' });
+  EV.push({ t: 1.9, type: 'hit', big: 1 }, { t: T[7] + 2.1, type: 'hit', big: 1 }, { t: T[2] + 2.0, type: 'hit' });
   for (let k = 0; k < 38; k++) { const tt = T[2] + .4 + 1.6 * (1 - Math.cbrt(1 - (k + .5) / 38)); EV.push({ t: tt, type: 'tick', k }); }
-  for (let i = 4; i <= 6; i++) for (let k = 0; k < 3; k++) EV.push({ t: T[i] + ROWT[i][k], type: 'pop', k });
+  for (let i = 4; i <= 6; i++) for (let k = 0; k < 3; k++) EV.push({ t: T[i] + .7 + k * 1.15, type: 'pop', k });
   for (let k = 0; k < 6; k++) EV.push({ t: T[3] + .6 + k * .2, type: 'pop', k });
   T.forEach((t, i) => EV.push({ t, type: 'sec', i }));
-  VO.forEach((t, i) => EV.push({ t, type: 'vo', i }));
   return EV.sort((a, b) => a.t - b.t);
 }
 
@@ -388,7 +386,7 @@ function buildEvents() {
 (async () => {
   PAPERIMG = new Image(); PAPERIMG.src = 'paper.jpg'; await PAPERIMG.decode();
   PORT = new Image(); PORT.src = 'portrait.png'; await PORT.decode();
-  await Promise.all([document.fonts.load(`900 80px ${CA}`, 'لبوشر ٣٨'), document.fonts.load(`800 60px ${CA}`, 'نصنع'), document.fonts.load(`700 52px ${CA}`, 'الفارق'), document.fonts.load(`700 30px ${AM}`, 'ع')]);
+  await Promise.all([document.fonts.load(`900 80px ${CA}`, 'لبوشر ٣٨'), document.fonts.load(`800 60px ${CA}`, 'نصنع'), document.fonts.load(`700 52px ${CA}`, 'الفارق'), document.fonts.load(`700 44px ${CA}`, 'السعي في')]);
   SWB = [[-260, 230, NAVY], [0, 300, TEAL], [270, 210, BLUE]].map(([d, w, col], k) => ({ d, s: withSeed(500 + k, () => mk(qcurve(-1400, 1400, 1400, -1400, 0, 20), w, col, { prof: 'even', nb: 6, a: .97, rough: .08 })) }));
   PAGES = [buildHook(), buildMan(), buildService(), buildQual(), buildGoals(4, 0), buildGoals(5, 3), buildGoals(6, 6), buildClose()];
   window.EV = buildEvents();
